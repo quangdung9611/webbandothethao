@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 30, 2025 at 04:36 AM
+-- Generation Time: Nov 01, 2025 at 06:33 AM
 -- Server version: 10.6.22-MariaDB
 -- PHP Version: 8.2.12
 
@@ -592,13 +592,6 @@ INSERT INTO `news` (`news_id`, `title`, `slug`, `content`, `image`, `status`, `p
 -- --------------------------------------------------------
 
 --
--- Table structure for table `news_categories`
---
-
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `orders`
 --
 
@@ -701,7 +694,7 @@ CREATE TABLE IF NOT EXISTS `pages` (
 INSERT INTO `pages` (`page_id`, `title`, `slug`, `content`, `image`, `status`, `created_at`) VALUES
 (1, 'Giới Thiệu', 'gioi-thieu', 'Đây là trang giới thiệu về công ty / cửa hàng...', 'hinhgioithieu.jpg', 'published', '2025-10-04 14:34:35'),
 (2, 'Hướng Dẫn Mua Hàng', 'huong-dan-mua-hang', 'Các bước chi tiết để mua hàng tại website...', 'mua-hang.jpg', 'published', '2025-10-04 14:34:35'),
-(3, 'Hướng Dẫn Thanh Toán', 'huong-dan-thanh-toan', 'Hướng dẫn các phương thức thanh toán...', 'thanh-toan.jpg', 'published', '2025-10-04 14:34:35'),
+(3, 'Liên Hệ', 'lien-he', 'Hướng dẫn các phương thức thanh toán...', 'thanh-toan.jpg', 'published', '2025-10-04 14:34:35'),
 (4, 'Chính Sách Bảo Hành', 'chinh-sach-bao-hanh', 'Chi tiết chính sách bảo hành sản phẩm...', 'bao-hanh.jpg', 'published', '2025-10-04 14:34:35');
 
 -- --------------------------------------------------------
@@ -782,8 +775,8 @@ INSERT INTO `products` (`product_id`, `category_id`, `brand_id`, `name`, `slug`,
 (43, 1, 1, 'Vợt cầu lông Yonex Astrox 100ZZ Kurenai', 'vot-cau-long-yonex-astrox-100zz-kurenai', 'Vợt cầu lông Yonex Astrox 100ZZ Kurenai nổi trội không chỉ là cây vợt cầu lông cao cấp nhất của nhà Yonex mà em nó còn là một trong những siêu phẩm vợt được sử dụng thành công nhất trên thế giới. Đồng hành cùng Victor Axelsen đăng quang rất nhiều ngôi vô địch trong đó có cả chiếc Huy chương Vàng _Olympic Tokyo 2020. Bên cạnh đó, các tay vợt hàng đầu hiện nay như Akane Yamaguchi, Takuro Hoki, Lakshya Sen cũng đang sử dụng cây vợt này.', 5169000, 'vot-cau-long-yonex-astrox-100zz-kurenai-do.jpg', '2025-10-07 08:01:28'),
 (49, 1, 1, 'Vợt Cầu Lông Yonex Nanoflare 1000 Tour', 'vot-cau-long-yonex-nanoflare-100-tour', '<p>Với việc ra mắt&nbsp;<a href=\"https://shopvnb.com/vot-cau-long-yonex-nanoflare-1000-tour-chinh-hang.html\">vợt cầu lông Yonex Nanoflare 1000 Tour</a>, Yonex đã mang đến một sản phẩm vợt cận cao cấp tiếp nối thành công của dòng Nanoflare 1000z. Vợt này tự hào sở hữu chất liệu khung đỉnh cao, kết hợp gồm HM Graphite, Nanocell NEO và EX-HYPER MG, tạo nên sự cân bằng hoàn hảo giữa sức mạnh, linh hoạt và độ bền.</p>', 4469000, 'vot-cau-long-yonex-nanoflare-1000-tour.jpg', '2025-10-07 08:07:30'),
 (56, 1, 2, 'Set Vợt Cầu Lông Lining Bladex 900 Master', 'vot-lining-bladex-900-master', 'Vợt Cầu Lông Lining Bladex 900 Master– thích hợp cho người chơi muốn điều cầu linh hoạt, phối hợp phản tạt và smash nhanh.', 7100000, 'set-vot-cau-long-lining-bladex-900-new-2024.jpg', '2025-10-07 08:15:40'),
-(58, 1, 2, 'Vợt cầu lông Lining Halbertec 9000 Limited - Olympic Paris', 'vot-lining-9000-limited', 'Set vợt cầu lông Lining Halbertec 9000 Limited - Olympic Paris 2024 là phiên bản giới hạn được thiết kế đặc biệt dành riêng cho chủ đề thế vận hội Olympic Paris 2024, set vợt bao gồm 1 cây vợt cầu lông Halbertec 9000 Limited, 1 ống cầu Lining và 1 bộ quấn cán đầy đủ cho các lông thủ.', 8000000, 'set-vot-cau-long-lining-halbertec-9000-limited-olympic-paris-2024.jpg', '2025-10-07 08:18:00'),
-(59, 1, 2, 'Vợt cầu lông Lining Calibar 900', 'vot-cau-long-lining-calibar-900', 'Vợt cầu lông Lining Calibar 900 là một cây vợt cầu lông cao cấp bậc nhất của thương hiệu Lining được tích hợp rất nhiều công nghệ hiện đại, từng được vận động viên Chen Long sử dụng thi đấu gặt hái được rất nhiều thành công.Với độ nặng đầu 308, đũa vợt cứng, dành cho những người chơi thích tấn công áp đảo đối phương bằng những pha đập cầu mạnh mẽ.', 4000000, 'vot-cau-long-lining-calibar-900b.jpg', '2025-10-07 08:19:10'),
+(58, 1, 2, 'Vợt cầu lông Lining Halbertec 9000 Limited - Olympic Paris', 'vot-lining-9000-limited', 'Set vợt cầu lông Lining Halbertec 9000 Limited - Olympic Paris 2024 là phiên bản giới hạn được thiết kế đặc biệt dành riêng cho chủ đề thế vận hội Olympic Paris 2024, set vợt bao gồm 1 cây vợt cầu lông Halbertec 9000 Limited, 1 ống cầu Lining và 1 bộ quấn cán đầy đủ cho các lông thủ.', 8000000, 'set-vot-cau-long-lining-halbertec-9000-limited-olympic-paris-2024.jpg', '2025-10-07 08:18:00'),
+(59, 1, 2, 'Vợt cầu lông Lining Calibar 900', 'vot-cau-long-lining-calibar-900', 'Vợt cầu lông Lining Calibar 900 là một cây vợt cầu lông cao cấp bậc nhất của thương hiệu Lining được tích hợp rất nhiều công nghệ hiện đại, từng được vận động viên Chen Long sử dụng thi đấu gặt hái được rất nhiều thành công.Với độ nặng đầu 308, đũa vợt cứng, dành cho những người chơi thích tấn công áp đảo đối phương bằng những pha đập cầu mạnh mẽ.', 4000000, 'vot-cau-long-lining-calibar-900b.jpg', '2025-10-07 08:19:10'),
 (60, 1, 2, 'Vợt cầu lông Lining Calibar 900B', 'vot-calibar-900B', 'Vợt cầu lông Yonex Astrox 100ZZ White – phiên bản màu trắng, giữ nguyên các công nghệ tối ưu cho lối chơi tấn công và smash mạnh mẽ.', 4700000, 'vot-cau-long-lining-calibar-900.jpg', '2025-10-07 08:20:20'),
 (63, 1, 2, 'Vợt cầu lông Lining Halbertec Motor Pro', 'vot-halbertec-motor-pro', '<p>-&nbsp;<a href=\"https://shopvnb.com/vot-cau-long-lining-halbertec-motor-pro-chinh-hang.html\">Vợt cầu lông Lining Halbertec Motor Pro</a>&nbsp;là phiên bản cải tiến của Halbertec Motor, được thiết kế dành cho những người đòi hỏi độ chính xác tuyệt đối và cảm giác tinh tế trong từng pha cầu.&nbsp;Phiên bản Halbertec Motor Pro&nbsp;được nâng cấp với vật liệu cao cấp hơn. Trong đó, khung và thân vợt là sự kết hợp giữa “High-modulus graphite” và “MED High-elastic Carbon Fiber”. Những vật liệu này có đặc tính cứng, nhẹ và phục hồi nhanh, tạo ra một bộ khung cứng cáp, ổn định, có khả năng chịu được lực đánh mạnh cùng tốc độ nhanh của các trận đấu đỉnh cao.</p>', 2100000, 'vot-cau-long-lining-halbertec-motor-pro.jpg', '2025-10-07 08:23:50'),
 (64, 1, 2, 'Vợt Cầu Lông Lining Halbertec 9000', 'vot-halbertec-9000', '<p><a href=\"https://banhang.shopvnb.com/vot-cau-long-lining-halbertec-9000.html\">Vợt cầu lông Lining Halbertec 9000</a>&nbsp;được thiết kế dành cho lối chơi công thủ toàn diện, linh hoạt, giúp bạn có thể chuyển đổi giữa tấn công và phòng thủ một cách nhanh chóng.</p><p>Lining Halbertec 9000&nbsp;khoác lên mình&nbsp;nước sơn bóng hiện đại, kết hợp giữa hai màu tím và xanh lá.&nbsp;Bộ đôi màu sắc tạo cho cây vợt vẻ ngoài nổi bật, sự nguy hiểm pha lẫn chút huyền bí khiến bạn phải chú ý&nbsp;ngay từ cái nhìn đầu tiên.</p>', 5300000, 'vot-cau-long-lining-halbertec-9000.jpg', '2025-10-07 08:25:00'),
@@ -825,7 +818,8 @@ INSERT INTO `products` (`product_id`, `category_id`, `brand_id`, `name`, `slug`,
 (121, 11, 7, 'Vợt tennis Wilson Ultra Team V4.0 RKT 2', 'vt-tennis-wilson-ultra-team-v40-rkt-2', '<p><a href=\"https://shopvnb.com/vot-tennis-wilson-ultra-team-v4-0-rkt-2-280gr-chinh-hang-wr108710u2.html\">Vợt tennis Wilson Ultra Team V4.0 RKT 2 (280gr) chính hãng</a>&nbsp;là mẫu vợt thuộc phân khúc cao cấp dành cho người chơi tennis muốn nâng cao và hoàn thiện kĩ năng của mình trên sân với trọng lượng tiêu chuẩn được nhiều người chơi hiện nay sử dụng (280gr).</p><p>Wilson Ultra Team V4.0 RKT 2 (280gr)&nbsp;có thiết kế bóng bẩy, lôi cuốn với hiệu suất mạnh mẽ phù hợp với các kỹ năng chuyên nghiệp. Được trang bị cấu trúc vành khung mỏng&nbsp;và độ nhẹ đầu đáng kể&nbsp;giúp ưu tiên kiểm soát và cảm nhận bóng tốt hơn, cây vợt này cũng cung cấp kiểu dây mở cho phép tạo ra nhiều xoáy lên và độ phản hồi cao hơn so với mặt dây.</p>', 4850000, 'vot-tennis-wilson-ultra-team-v4-0-rkt-2.jpg', '2025-10-29 02:09:41'),
 (122, 11, 7, 'Vợt tennis Wilson Pro Staff 97L V14 FRM2', 'vt-tennis-wilson-pro-staff-97l-v14-frm2', '<p>- Bạn đang tìm kiếm một cây vợt tennis nhẹ nhàng, linh hoạt, mang đến sự kết hợp hoàn hảo giữa sức mạnh và độ chính xác?&nbsp;<a href=\"https://shopvnb.com/vot-tennis-wilson-pro-staff-97l-v14-frm2-290gr-chinh-hang-wr125911u2.html\">Vợt tennis Wilson Pro Staff 97L V14 FRM2 (290gr) chính hãng - WR125911U2</a>&nbsp;chính là sự lựa chọn hoàn hảo dành cho bạn!</p><p>- Vợt tennis Wilson Pro Staff 97L V14 là phiên bản mới nhất năm 2023 của dòng Pro Staff huyền thoại, được tay vợt vĩ đại Roger Federer tin dùng. Cây vợt này được thiết kế dành cho người chơi trình độ trung cấp đến cao cấp, ưa chuộng khả năng kiểm soát và cảm giác bóng tinh tế.</p>', 6000000, 'vot-tennis-wilson-pro-staff-97l-v14-frm2.jpg', '2025-10-29 02:11:54'),
 (123, 11, 7, 'Vợt tennis trẻ em Wilson Blade V7.0 RKT 26', 'vt-tennis-tr-em-wilson-blade-v70-rkt-26', '<p><a href=\"https://shopvnb.com/vot-tennis-tre-em-wilson-blade-v7-0-rkt-26-255gr-chinh-hang-wr014310.html\">Vợt tennis trẻ em Wilson Blade V7.0 RKT 26 (255gr) chính hãng - WR014310</a>&nbsp;mang lại hiệu suất cao cho các bé trên 11&nbsp;tuổi,&nbsp;đã có thời gian tập luyện tennis và đang muốn định hình lối chơi,&nbsp;chuyển sang phong cách mạnh mẽ hơn. Cây vợt này mang lại khả năng kiểm soát cú đánh tối ưu nhờ sự kết hợp giữa kiểu dáng, cảm giác và sự&nbsp;cơ động.</p><p>Khung vợt được thiết kế theo&nbsp;công nghệ độc quyền của Wilson giúp bóng tiếp xúc lâu hơn với dây để kiểm soát tối ưu mỗi cú đánh.</p><p>Cây vợt được trang bị công nghệ&nbsp;Top Grip Taper giúp mở rộng&nbsp;bề mặt cầm nắm ở phần cổ vợt, giúp người chơi thoải mái và có nhiều lựa chọn trong những pha bóng khác nhau.</p>', 4300000, 'vot-tennis-tre-em-wilson-blade-v7-0-rkt.jpg', '2025-10-29 02:15:00'),
-(124, 11, 7, 'Vợt tennis Wilson Shift 99L V1 (285gr)', 'vt-tennis-wilson-shift-99l-v1-285gr', '<p>-&nbsp;<a href=\"https://shopvnb.com/vot-tennis-wilson-shift-99l-v1-285gr-chinh-hang-145511.html\">Vợt tennis Wilson Shift 99L V1 (285gr) chính hãng - 145511</a>&nbsp;là cây vợt tiên tiến tiếp theo của một trong những thương hiệu thể thao hàng đầu. Shift 99L được chế tạo đặc biệt để cung cấp cho người chơi sức mạnh và sự tự tin có thể kiểm soát được.</p><p>- Được xây dựng bằng công nghệ khung ARC 3D để có khả năng uốn ngang tối đa và độ ổn định xoắn tốt nhất trong phân khúc, Shift cho phép người chơi đánh bóng sâu liên tục trong sân với sự tự tin, độ sâu và độ xoáy. Cây vợt nặng 10,1 ounce (285gr) &nbsp;không có dây và có độ dày thành vợt &nbsp;23,5 mm, đồng thời có kiểu dây 16x20 dày đặc để mang đến mang đến cho người chơi sự cân bằng tối ưu giữa sức mạnh và khả năng kiểm soát</p>', 5400000, 'vot-tennis-wilson-shift-99l-v1.jpg', '2025-10-29 02:16:59'),
+(124, 11, 7, 'Vợt tennis Wilson Shift 99L V1 (285gr)', 'vt-tennis-wilson-shift-99l-v1-285gr', '<p>-&nbsp;<a href=\"https://shopvnb.com/vot-tennis-wilson-shift-99l-v1-285gr-chinh-hang-145511.html\">Vợt tennis Wilson Shift 99L V1 (285gr) chính hãng - 145511</a>&nbsp;là cây vợt tiên tiến tiếp theo của một trong những thương hiệu thể thao hàng đầu. Shift 99L được chế tạo đặc biệt để cung cấp cho người chơi sức mạnh và sự tự tin có thể kiểm soát được.</p><p>- Được xây dựng bằng công nghệ khung ARC 3D để có khả năng uốn ngang tối đa và độ ổn định xoắn tốt nhất trong phân khúc, Shift cho phép người chơi đánh bóng sâu liên tục trong sân với sự tự tin, độ sâu và độ xoáy. Cây vợt nặng 10,1 ounce (285gr) &nbsp;không có dây và có độ dày thành vợt &nbsp;23,5 mm, đồng thời có kiểu dây 16x20 dày đặc để mang đến mang đến cho người chơi sự cân bằng tối ưu giữa sức mạnh và khả năng kiểm soát</p>', 5400000, 'vot-tennis-wilson-shift-99l-v1.jpg', '2025-10-29 02:16:59');
+INSERT INTO `products` (`product_id`, `category_id`, `brand_id`, `name`, `slug`, `description`, `price`, `image`, `created_at`) VALUES
 (125, 11, 7, 'Vợt tennis Wilson Traid Five FRM 2 (267gr)', 'vt-tennis-wilson-traid-five-frm-2-267gr', '<p>-&nbsp;<a href=\"https://shopvnb.com/vot-tennis-wilson-traid-five-frm-2-chinh-hang-wr056611u2.html\">Vợt tennis Wilson Traid Five FRM 2 (267gr) chính hãng - WR056611U2</a>&nbsp;được thiết kế với gam màu đỏ toát lên vẻ nổi bật, hiện đại cùng với các công nghệ vật liệu cao cấp. Cùng với trọng lượng nhẹ 267gr là một cây vợt nhẹ dành cho những người chơi mới, những ai chưa quen với các động tác kĩ thuật đang tìm một cây vợt chất lượng để tập luyện.</p><p><br></p><p>- Được sử dụng công nghệ Triad tạo cho người đánh có cảm giác thoải mái nhất với mặt vợt kích thước trung bình và trọng lượng nhẹ&nbsp;giúp hỗ trợ lực đánh ra,&nbsp;mang lại cảm giác mềm nhẹ nhàng khi đánh.</p>', 4600000, 'vot-tennis-wilson-traid-five-frm-2.jpg', '2025-10-29 02:19:19'),
 (126, 11, 7, 'Vợt tennis Wilson Clash 100L V2.0 Noir limited', 'vt-tennis-wilson-clash-100l-v20-noir-limited', '<p>-&nbsp;<a href=\"https://shopvnb.com/vot-tennis-wilson-clash-100l-v2-0-noir-limited-chinh-hang-wr142211u2.html\">Vợt tennis Wilson Clash 100L V2.0 Noir limited (280gr) chính hãng - WR142211U2</a>&nbsp;được thiết kế với màu đen tuyền huyền bí tạo nên sự cuốn hút và không kém phần hiện đại. Được sử dụng các vật liệu cao cấp cùng với các công nghệ đặc biệt tạo nên một cây vợt kết hợp khéo léo cho lối đánh linh hoạt và ổn đinh.</p><p>-&nbsp;&nbsp;Với độ cứng thấp và khung vợt hình dạng độc đáo, thiết kế bằng phương pháp mô phỏng 3D giúp&nbsp;cực kì linh hoạt, mềm dẻo và có khả năng biến dạng đáng kính ngạc hỗ trợ&nbsp;tạo ra những cú đánh cực mạnh cùng khả năng kiểm soát bóng cao nhất. Được sử dụng&nbsp;công nghệ&nbsp;FortyFive&nbsp;gia cố chắc chắn ở các bề mặt cong trên toàn bộ khung vợt, làm tăng tính ổn định, êm ái khi đánh bóng</p>', 4800000, 'vot-tennis-wilson-clash-100l-v2-0-noir-limited.jpg', '2025-10-29 02:23:14'),
 (127, 11, 8, 'Vợt Tennis Pure Drive Wimbledom 300gr', 'vt-tennis-pure-drive-wimbledom-300gr', '<p>Với thiết kế lấy cảm hứng từ giải Grand Slam huyền thoại của Anh,&nbsp;<a href=\"https://banhang.shopvnb.com/vot-tennis-pure-drive-wimbledom-300gr-chinh-hang-101516\">Vợt Tennis Pure Drive Wimbledom 300gr chính hãng (101516)</a>&nbsp;kết hợp sức mạnh,&nbsp;sự ổn định và cảm giác đánh. Cây vợt này đưa khái niệm về lối chơi cơ bản mạnh mẽ lên một tầm cao hoàn toàn mới, mang đến một vũ khí mạnh mẽ cho những người chơi khao khát sức mạnh dễ dàng và khả năng xoáy dễ dàng. Thêm vào đó, thiết kế của Phiên bản giới hạn Wimbledon mang lại cảm giác độc quyền cho người hâm mộ giải đấu danh giá.</p>', 5300000, 'vot-tennis-pure-drive-wimbledom-300gr.jpg', '2025-10-29 08:42:06'),
@@ -899,7 +893,85 @@ CREATE TABLE IF NOT EXISTS `product_tags` (
   `tag_id` int(11) NOT NULL,
   PRIMARY KEY (`product_id`,`tag_id`),
   KEY `tag_id` (`tag_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=159 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Dumping data for table `product_tags`
+--
+
+INSERT INTO `product_tags` (`product_id`, `tag_id`) VALUES
+(3, 2),
+(12, 2),
+(14, 2),
+(15, 2),
+(33, 2),
+(37, 1),
+(56, 1),
+(58, 1),
+(59, 2),
+(60, 1),
+(60, 2),
+(63, 1),
+(64, 1),
+(67, 2),
+(68, 1),
+(68, 2),
+(89, 1),
+(91, 1),
+(92, 1),
+(96, 1),
+(97, 1),
+(99, 1),
+(100, 1),
+(101, 1),
+(102, 1),
+(103, 1),
+(104, 2),
+(105, 2),
+(106, 2),
+(107, 2),
+(109, 2),
+(110, 2),
+(111, 2),
+(112, 2),
+(113, 2),
+(114, 2),
+(115, 2),
+(116, 1),
+(116, 2),
+(117, 1),
+(117, 2),
+(118, 1),
+(118, 2),
+(120, 1),
+(122, 1),
+(123, 1),
+(124, 1),
+(125, 1),
+(126, 1),
+(127, 1),
+(131, 2),
+(132, 1),
+(132, 2),
+(134, 2),
+(135, 1),
+(135, 2),
+(136, 2),
+(137, 2),
+(138, 2),
+(140, 1),
+(142, 2),
+(143, 2),
+(144, 2),
+(145, 2),
+(146, 2),
+(147, 1),
+(148, 2),
+(150, 1),
+(154, 1),
+(155, 1),
+(156, 1),
+(158, 1);
 
 -- --------------------------------------------------------
 
@@ -912,7 +984,15 @@ CREATE TABLE IF NOT EXISTS `tags` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Dumping data for table `tags`
+--
+
+INSERT INTO `tags` (`id`, `name`) VALUES
+(1, 'Bán Chạy'),
+(2, 'Mới');
 
 -- --------------------------------------------------------
 
@@ -1015,10 +1095,6 @@ ALTER TABLE `flash_sale_products`
 --
 ALTER TABLE `materials`
   ADD CONSTRAINT `fk_materials_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`) ON DELETE CASCADE;
-
---
--- Constraints for table `news`
---
 
 --
 -- Constraints for table `orders`
