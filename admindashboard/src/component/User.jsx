@@ -61,7 +61,7 @@ function User() {
           <tr>
             <th>ID</th>
             <th>Tên</th>
-            <th>Email</th>
+            {/* <th>Email</th> */}
             <th>Số điện thoại</th>
             <th>Vai Trò</th>
             <th>Hành động</th>
@@ -73,7 +73,7 @@ function User() {
               <tr key={user.user_id}> {/* ✅ Key unique cho mỗi user */}
                 <td>{user.user_id}</td>
                 <td>{user.username}</td>
-                <td>{user.email}</td>
+                {/* <td>{user.email}</td> */}
                  <td>{user.phone}</td>
                 <td>{user.role}</td>
                 <td>
@@ -96,7 +96,7 @@ function User() {
             ))
           ) : (
             <tr>
-              <td colSpan="4">Không có user nào.</td>
+              <td colSpan="2">Không có user nào.</td>
             </tr>
           )}
         </tbody>

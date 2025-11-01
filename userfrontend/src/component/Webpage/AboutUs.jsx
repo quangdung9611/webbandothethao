@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import DOMPurify from "dompurify";
 import "../CSS/about.css";
 const AboutUs = () => {
   const [about, setAbout] = useState(null);
@@ -37,7 +38,15 @@ const AboutUs = () => {
             className="about-image"
           />
         )}
-        <p className="about-content">{about.content}</p>
+       <div
+          className="about-content"
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(about.content || "", {
+              ALLOWED_TAGS: ["p", "ul", "ol", "li", "a", "br"],
+              ALLOWED_ATTR: ["href", "target"],
+            }),
+          }}
+        ></div>
       </div>
     </div>
   );

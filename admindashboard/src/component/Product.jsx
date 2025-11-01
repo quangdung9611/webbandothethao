@@ -206,10 +206,16 @@ function Product() {
                 <td>{product.name}</td>
                 <td>{Number(product.price).toLocaleString()} đ</td>
                 <td>
-                  <img
+                 <img
                     src={`http://localhost:5000/images/${product.image}`}
                     alt={product.name}
                     className="product-image"
+                    style={{
+                      width: "150px",
+                      height: "150px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
                   />
                 </td>
                 <td>
@@ -232,7 +238,7 @@ function Product() {
             ))
           ) : (
             <tr>
-              <td colSpan="5">Không có sản phẩm nào.</td>
+              <td colSpan="2">Không có sản phẩm nào.</td>
             </tr>
           )}
         </tbody>

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import JoditEditor from "jodit-react";
-import DOMPurify from "dompurify"; // ✅ Thêm DOMPurify
+import DOMPurify from "dompurify";
 import "../CSS/productupdate.css";
 
 export default function NewsAdminUpdate() {
@@ -14,37 +14,29 @@ export default function NewsAdminUpdate() {
     title: "",
     slug: "",
     content: "",
-    category_id: "",
     status: "draft",
     published_at: "",
     image: "",
   });
 
-  const [file, setFile] = useState(null); // File mới
-  const [categories, setCategories] = useState([]);
-  const [editorContent, setEditorContent] = useState(""); // Nội dung editor
+  const [file, setFile] = useState(null);
+  const [editorContent, setEditorContent] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
-  // 1️⃣ Fetch dữ liệu bài viết và danh mục
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [newsRes, catRes] = await Promise.all([
-          axios.get(`http://localhost:5000/api/news/id/${id}`),
-          axios.get("http://localhost:5000/api/news-category"),
-        ]);
-        const news = newsRes.data;
+        const res = await axios.get(`http://localhost:5000/api/news/id/${id}`);
+        const news = res.data;
         setFormData({
           title: news.title || "",
           slug: news.slug || "",
           content: news.content || "",
-          category_id: news.category_id || "",
           status: news.status || "draft",
           published_at: news.published_at || "",
           image: news.image || "",
         });
         setEditorContent(news.content || "");
-        setCategories(catRes.data || []);
         setIsLoading(false);
       } catch (err) {
         console.error("Lỗi khi tải dữ liệu:", err);
@@ -56,7 +48,6 @@ export default function NewsAdminUpdate() {
     fetchData();
   }, [id, navigate]);
 
-  // 2️⃣ Xử lý input và tạo slug
   const generateSlug = (text) =>
     text
       .toLowerCase()
@@ -78,12 +69,10 @@ export default function NewsAdminUpdate() {
     }
   };
 
-  // 3️⃣ Xử lý file ảnh
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
   };
 
-  // 4️⃣ Submit
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
@@ -91,18 +80,15 @@ export default function NewsAdminUpdate() {
       data.append("title", formData.title);
       data.append("slug", formData.slug);
 
-      // ✅ Sanitize content trước khi gửi
       const sanitizedContent = DOMPurify.sanitize(editorContent, {
         ALLOWED_TAGS: ["p", "ul", "ol", "li", "a", "br", "img"],
         ALLOWED_ATTR: ["href", "target", "src", "alt"],
       });
       data.append("content", sanitizedContent);
 
-      data.append("category_id", formData.category_id);
       data.append("status", formData.status);
       data.append("published_at", formData.published_at || "");
 
-      // ✅ File mới hoặc giữ tên cũ
       if (file) data.append("image", file);
       else data.append("image", formData.image);
 
@@ -160,18 +146,6 @@ export default function NewsAdminUpdate() {
               processPasteFromWord: true,
             }}
           />
-        </div>
-
-        <div>
-          <label>Danh mục:</label>
-          <select name="category_id" value={formData.category_id} onChange={handleChange}>
-            <option value="">-- Chọn danh mục --</option>
-            {categories.map((cat) => (
-              <option key={cat.category_id} value={cat.category_id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
         </div>
 
         <div>

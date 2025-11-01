@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import DOMPurify from "dompurify"; // ✅ Thêm DOMPurify
 import "../CSS/newsdetail.css";
 
 const NewsDetail = () => {
@@ -39,13 +40,15 @@ const NewsDetail = () => {
           className="news-detail-image"
         />
       )}
-      <p className="news-detail-meta">
-        Ngày xuất bản:{" "}
-        {news.published_at
-          ? new Date(news.published_at).toLocaleDateString()
-          : "Chưa có"}
-      </p>
-      <div className="news-detail-content">{news.content}</div>
+      <div
+        className="news-detail-content"
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize(news.content || "", {
+            ALLOWED_TAGS: ["p", "ul", "ol", "li", "a", "br", "img"],
+            ALLOWED_ATTR: ["href", "target", "src", "alt"],
+          }),
+        }}
+      ></div>
     </div>
   );
 };

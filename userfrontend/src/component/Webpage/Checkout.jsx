@@ -69,7 +69,7 @@ export default function Checkout() {
       setFinalAmount(newAmount);
       setNotification({
         show: true,
-        message: `🎉 Mã giảm giá áp dụng thành công! Tổng thanh toán: ${newAmount.toLocaleString("vi-VN")} VNĐ`,
+        message: ` Mã giảm giá áp dụng thành công! Tổng thanh toán: ${newAmount.toLocaleString("vi-VN")} VNĐ`,
         type: "success",
       });
     } catch (err) {
@@ -182,7 +182,7 @@ export default function Checkout() {
       if (res.ok) {
         setNotification({
           show: true,
-          message: "🎉 Thanh toán thành công! Cảm ơn bạn đã mua hàng ❤️",
+          message: " Thanh toán thành công! Cảm ơn bạn đã mua hàng ",
           type: "success",
         });
         localStorage.removeItem("cart");
@@ -197,73 +197,125 @@ export default function Checkout() {
   };
 
   return (
-    <div className="checkout-container">
-      <h2>Thanh Toán</h2>
+     <div className="checkout-wrapper">
+      <div className="checkout-header">
+        <h1>Thanh Toán Đơn Hàng</h1>
+      </div>
 
-      <div className="checkout-cart">
-        <h3>Giỏ hàng</h3>
-        {cart.length === 0 ? (
-          <p>Giỏ hàng trống</p>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Sản phẩm</th>
-                <th>Màu</th>
-                <th>Size</th>
-                <th>Số lượng</th>
-                <th>Giá</th>
-                <th>Tạm tính</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cart.map((item, idx) => (
-                <tr key={idx}>
-                  <td>{item.name}</td>
-                  <td>{item.color || "-"}</td>
-                  <td>{item.size || "-"}</td>
-                  <td>{item.quantity}</td>
-                  <td>{item.price.toLocaleString("vi-VN")} VNĐ</td>
-                  <td>{(item.price * item.quantity).toLocaleString("vi-VN")} VNĐ</td>
+      <div className="checkout-content">
+        {/* ====== GIỎ HÀNG ====== */}
+        <div className="checkout-card">
+          <h2>Giỏ hàng của bạn</h2>
+          {cart.length === 0 ? (
+            <p>Giỏ hàng trống</p>
+          ) : (
+            <table className="checkout-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Hình Ảnh</th>
+                  <th>Màu</th>
+                  <th>Size</th>
+                  <th>Số lượng</th>
+                  <th>Giá</th>
+                  <th>Tạm tính</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        <p className="checkout-total">Tổng: {total.toLocaleString("vi-VN")} VNĐ</p>
-        <p className="checkout-final">Tổng thanh toán: {finalAmount.toLocaleString("vi-VN")} VNĐ</p>
+              </thead>
+              <tbody>
+                {cart.map((item, idx) => (
+                  <tr key={idx}>
+                    <td>{item.name}</td>
+                    <td>
+                      <img
+                        src={`http://localhost:5000/images/${item.image}`}
+                        alt={item.name}
+                        className="checkout-img"
+                      />
+                    </td>
+                    <td>{item.color || "-"}</td>
+                    <td>{item.size || "-"}</td>
+                    <td>{item.quantity}</td>
+                    <td>{item.price.toLocaleString("vi-VN")} VNĐ</td>
+                    <td>
+                      {(item.price * item.quantity).toLocaleString("vi-VN")} VNĐ
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <div className="checkout-total-box">
+            {/* <p>
+              <strong>Tổng:</strong> {total.toLocaleString("vi-VN")} VNĐ
+            </p> */}
+            <p className="checkout-final">
+              <strong>Tổng thanh toán:</strong>{" "}
+              {finalAmount.toLocaleString("vi-VN")} VNĐ
+            </p>
+          </div>
+        </div>
 
-        <h3>Thông tin người nhận</h3>
-        <label>Họ tên:</label>
-        <input type="text" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} />
+        {/* ====== THÔNG TIN NGƯỜI NHẬN ====== */}
+        <div className="checkout-card">
+          <h2>Thông tin người nhận</h2>
+          <div className="checkout-form">
+            <label>Họ tên</label>
+            <input
+              type="text"
+              placeholder="Nhập họ tên người nhận"
+              value={recipientName}
+              onChange={(e) => setRecipientName(e.target.value)}
+            />
 
-        <label>Số điện thoại:</label>
-        <input type="number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <label>Số điện thoại</label>
+            <input
+              type="tel"
+              placeholder="Nhập số điện thoại"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
 
-        <label>Địa chỉ:</label>
-        <input type="text" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} />
+            <label>Địa chỉ</label>
+            <input
+              type="text"
+              placeholder="Nhập địa chỉ giao hàng"
+              value={addressLine}
+              onChange={(e) => setAddressLine(e.target.value)}
+            />
 
-        <label>Mã giảm giá:</label>
-        <input
-          type="text"
-          value={voucherCode}
-          placeholder="Nhập mã giảm giá"
-          onChange={(e) => setVoucherCode(e.target.value)}
-        />
-        <button onClick={handleApplyVoucher} className="apply-voucher-btn">
-          Áp dụng
+            <label>Mã giảm giá</label>
+            <div className="voucher-box">
+              <input
+                type="text"
+                placeholder="Nhập mã giảm giá"
+                value={voucherCode}
+                onChange={(e) => setVoucherCode(e.target.value)}
+              />
+              <button onClick={handleApplyVoucher} className="apply-btn">
+                Áp dụng
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ====== NÚT THANH TOÁN ====== */}
+      <div className="checkout-footer">
+        <button className="pay-btn" onClick={handleCheckout}>
+          Thanh Toán Ngay 
         </button>
       </div>
 
-      <button className="checkout-btn" onClick={handleCheckout}>
-        Thanh Toán
-      </button>
-
+      {/* ====== THÔNG BÁO ====== */}
       {notification.show && (
         <div className="notification-overlay">
           <div className={`notification-modal ${notification.type}`}>
             <p>{notification.message}</p>
-            <button onClick={() => setNotification({ show: false, message: "", type: "" })}>
+            <button
+              onClick={() =>
+                setNotification({ show: false, message: "", type: "" })
+              }
+            >
               Đóng
             </button>
           </div>

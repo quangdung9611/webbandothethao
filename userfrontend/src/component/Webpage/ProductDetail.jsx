@@ -437,7 +437,9 @@ if (!preOrderData.address.trim()) errors.address = "Vui lòng nhập địa ch�
 
   return (
     <div className="container">
-      <h2>Chi Tiết Sản Phẩm: {product.name}</h2>
+       <div className="title-product">
+          Chi Tiết Sản Phẩm: {product.name}
+        </div> 
       <div className="product-align">
         <img
           src={`http://localhost:5000/images/${displayImage}`}
@@ -533,6 +535,9 @@ if (!preOrderData.address.trim()) errors.address = "Vui lòng nhập địa ch�
            Đánh giá sản phẩm
           </button>
         </div>
+      </div>
+      <div className="title-description">
+          Mô Tả Sản Phẩm
       </div>
       <div
         className="product-description"
@@ -676,7 +681,9 @@ if (!preOrderData.address.trim()) errors.address = "Vui lòng nhập địa ch�
 
       {/* 📢 Danh sách đánh giá */}
       <div className="reviews-section">
-        <h3>Đánh giá sản phẩm</h3>
+        <div className="evalute_product">
+            Đánh Giá Sản Phẩm
+        </div>
         {reviews.length > 0 ? (
           reviews.map((r) => (
             <div key={r.review_id} className="review-item">

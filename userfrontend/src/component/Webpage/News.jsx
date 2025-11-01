@@ -35,6 +35,7 @@ const News = () => {
     <div className="news-container">
       {newsList.length === 0 ? (
         <p>Chưa có tin tức nào.</p>
+       
       ) : (
         newsList.map((news) => (
           <Link

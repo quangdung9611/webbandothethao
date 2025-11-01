@@ -42,7 +42,7 @@ const Order = () => {
             <th>SĐT</th>
             <th>Địa Chỉ</th>
             <th>Trạng Thái</th>
-            <th>Tổng Tiền</th>
+            {/* <th>Tổng Tiền</th> */}
             <th>Ngày Tạo</th>
             <th>Hành Động</th>
           </tr>
@@ -60,7 +60,7 @@ const Order = () => {
                     {order.status}
                   </span>
                 </td>
-                <td>{Number(order.final_amount).toLocaleString()} VND</td>
+                {/* <td>{Number(order.final_amount).toLocaleString()} VND</td> */}
                 <td>{new Date(order.created_at).toLocaleString("vi-VN")}</td>
                 <td>
                   <button

@@ -7,7 +7,7 @@ body, .container, .container * {
   font-family: Futura, 'Trebuchet MS', Arial, sans-serif;
 }
 .container {
-    max-width: 1200px; /* Giới hạn chiều rộng trang */
+    max-width: 1000px; /* Giới hạn chiều rộng trang */
     margin: 0 auto;
     padding: 20px;
 }
@@ -43,7 +43,14 @@ body, .container, .container * {
     line-height: 1.6;
     margin-bottom: 15px;
 }
-
+.title-product {
+  text-align: center;
+    font-size: 26px;
+    margin: 0px 0px 5px;
+    line-height: 36px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
 .product-info p:first-of-type { /* Chỉnh giá */
     font-size: 1.5em;
     color: red; /* Màu nổi bật cho giá */
@@ -409,6 +416,16 @@ body, .container, .container * {
   text-overflow: ellipsis;
   line-height: 1.4;
   max-height: calc(1.4em * 2); /* 2 dòng */
+}
+.title-description{
+  color: #f44336;
+  margin-top: 50px;
+  font-weight: bolder;
+}
+.evalute_product{
+  margin-top: 100px;
+   color: #f44336;
+   font-weight: bolder;
 }
 /* --- RESPONSIVENESS (cho màn hình nhỏ hơn) --- */
 @media (max-width: 900px) {

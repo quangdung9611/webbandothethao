@@ -1,200 +1,234 @@
-/* General Styling */
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f7f6;
-  color: #333;
-  margin: 0;
-  padding: 20px;
-}
-
+/* === Container chính === */
 .user-list {
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  max-width: 1400px;
-  margin: 0px auto;
-}
-
-h2 {
-  color: #2c3e50;
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 2em;
-}
-.product-image {
-  max-width: 150px;  /* Giới hạn chiều rộng tối đa */
-  height: auto;      /* Giữ tỉ lệ khung hình */
-
-}
-/* Table Styling */
-table {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
+  max-width: 1400px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px 40px;
+  font-family: "Poppins", sans-serif;
 }
 
-thead {
-  background-color: #3498db;
-  color: #fff;
-}
-
-th,
-td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-th {
-  font-weight: bold;
-}
-
-tbody tr:nth-child(even) {
-  background-color: #f8f8f8;
-}
-
-tbody tr:hover {
-  background-color: #f1f1f1;
-  transition: background-color 0.3s ease;
-}
-
-/* Button Styling */
-button {
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-  text-transform: uppercase;
-  margin: 0 5px;
-  transition: all 0.3s ease;
-}
-.button-group{
-  display: flex;
-}
-.add-btn {
-  background-color: #2ecc71;
-  color: #fff;
-  display: block;
-  width: 150px;
-  margin: 0 auto 20px auto;
-  text-decoration: none;
+/* === Tiêu đề & khu vực filter === */
+.user-list h2 {
   text-align: center;
+  color: #333;
+  margin: 25px 0;
+  font-weight: 600;
+  font-size: 1.8rem;
 }
 
-.add-btn:hover {
-  background-color: #27ae60;
-  transform: translateY(-2px);
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
+/* === Nút thêm & filter === */
 .edit-btn {
-  background-color: #3498db;
-  color: #fff;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
 }
 
 .edit-btn:hover {
-  background-color: #2980b9;
+  background-color: #0056b3;
+  transform: translateY(-2px);
 }
 
-.delete-btn {
-  background-color: #e74c3c;
-  color: #fff;
+.filter-select {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
 }
 
-.delete-btn:hover {
-  background-color: #c0392b;
+.filter-select:hover {
+  border-color: #007bff;
 }
-/* phân trang */
-.pagination {
+
+/* === Bảng === */
+.user-list table {
+  width: 100%;
+  border-collapse: collapse;
   margin-top: 15px;
+  table-layout: auto; /* 👈 Cho phép cột giãn theo nội dung */
+}
+
+.user-list th,
+.user-list td {
+  text-align: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eaeaea;
+  vertical-align: middle;
+  word-wrap: break-word; /* 👈 Cho phép xuống dòng khi text dài */
+  white-space: normal;   /* 👈 Không bị cắt bằng ... */
+}
+
+.user-list th {
+  background-color: #f6f8fa;
+  color: #333;
+  font-weight: 600;
+}
+
+.user-list tr:hover {
+  background-color: #f9f9f9;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* === Hình ảnh sản phẩm === */
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+/* === Nút hành động trong bảng === */
+.user-list td .edit-btn,
+.user-list td .delete-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin: 0 4px;
+}
+
+.user-list td .edit-btn {
+  background-color: #28a745;
+}
+
+.user-list td .edit-btn:hover {
+  background-color: #1e7e34;
+}
+
+.user-list td .delete-btn {
+  background-color: #dc3545;
+}
+
+.user-list td .delete-btn:hover {
+  background-color: #a71d2a;
+}
+
+/* === Phân trang === */
+.pagination {
   display: flex;
   justify-content: center;
   gap: 8px;
+  margin-top: 25px;
 }
 
 .pagination button {
-  padding: 5px 10px;
-  border: 1px solid #ccc;
-  background-color: white;
+  background-color: #f1f1f1;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  border-radius: 5px;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
 
 .pagination button:hover {
-  background-color: #4caf50;
+  background-color: #007bff;
   color: white;
+  
+}
+
+.pagination button.active-page {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
 }
 
 .pagination button:disabled {
+  background-color: #ddd;
   cursor: not-allowed;
-  opacity: 0.5;
+  color: #777;
 }
-
-.pagination .active-page {
-  background-color: #4caf50;
-  color: white;
-  font-weight: bold;
-}
-.filter-select {
+.delete-btn {
+  background-color: #e74c3c; /* đỏ */
+  color: #fff; /* ✅ chữ trắng */
+  border: none;
   padding: 6px 12px;
-  margin-left: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.action-button {
+  display: flex;
+  gap: 5px; /* khoảng cách giữa các nút */
+  justify-content: flex-start; /* căn các nút về bên trái, có thể đổi thành center hoặc flex-end */
+  align-items: center; /* căn giữa theo chiều dọc */
 }
 
-/* Responsive Design */
+.delete-btn:hover {
+  background-color: #c0392b; /* đỏ đậm khi hover */
+  color: #fff; /* vẫn giữ trắng */
+   transform: translateY(-2px);
+}
+/* === Responsive nhỏ gọn trên mobile === */
 @media (max-width: 768px) {
   .user-list {
-    padding: 15px;
-  }
-  
-  table, thead, tbody, th, td, tr {
-    display: block;
-  }
-  
-  thead tr {
-    position: absolute;
-    top: -9999px;
-    left: -9999px;
-  }
-  
-  tr {
-    border: 1px solid #ccc;
-    margin-bottom: 15px;
-  }
-  
-  td {
-    border: none;
-    position: relative;
-    padding-left: 50%;
-    text-align: right;
-  }
-  
-  td:before {
-    content: attr(data-label);
-    position: absolute;
-    left: 6px;
-    width: 45%;
-    padding-right: 10px;
-    white-space: nowrap;
-    text-align: left;
-    font-weight: bold;
+    padding: 20px;
   }
 
-  td:nth-of-type(1):before { content: "ID"; }
-  td:nth-of-type(2):before { content: "Tên"; }
-  td:nth-of-type(3):before { content: "Email"; }
-  td:nth-of-type(4):before { content: "Hành động"; }
-  
-  .add-btn {
+  .header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select {
     width: 100%;
   }
-  
-  .edit-btn, .delete-btn {
-    width: 100%;
-    margin-top: 10px;
+
+  .user-list table,
+  .user-list thead,
+  .user-list tbody,
+  .user-list th,
+  .user-list td,
+  .user-list tr {
+    display: block;
+  }
+
+  .user-list thead {
+    display: none;
+  }
+
+  .user-list tr {
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .user-list td {
+    text-align: left;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+  }
+
+  .user-list td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+  }
+
+  .product-image {
+    width: 60px;
+    height: 60px;
   }
 }

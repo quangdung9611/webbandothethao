@@ -10,8 +10,8 @@ const Footer = () => {
         <div className="footer-container">
           <div className="footer-section">
             <h3 className="footer-title">Giới Thiệu</h3>
-            <p>VNB Sports là hệ thống cửa hàng cầu lông với hơn 50 chi nhánh trên toàn quốc, cung cấp sỉ và lẻ các mặt hàng dụng cụ cầu lông từ phong trào tới chuyên nghiệp.</p>
-            <p><strong>Sứ mệnh:</strong> "VNB cam kết mang đến những sản phẩm, dịch vụ chất lượng tốt nhất phục vụ cho người chơi thể thao để nâng cao sức khỏe của chính mình."</p>
+            <p>Dũng Sports là hệ thống cửa hàng cầu lông với hơn 50 chi nhánh trên toàn quốc, cung cấp sỉ và lẻ các mặt hàng dụng cụ cầu lông từ phong trào tới chuyên nghiệp.</p>
+            <p><strong>Sứ mệnh:</strong> "Dũng cam kết mang đến những sản phẩm, dịch vụ chất lượng tốt nhất phục vụ cho người chơi thể thao để nâng cao sức khỏe của chính mình."</p>
             <p><strong>Tầm nhìn:</strong> "Trở thành nhà phân phối và sản xuất thể thao lớn nhất Việt Nam."</p>
           </div>
   
@@ -53,7 +53,7 @@ const Footer = () => {
         </div>
         
         <div className="footer-bottom">
-          <p>&copy; 2025 VNB Sports. Tất cả các quyền được bảo lưu.</p>
+          <p>&copy; 2025 Dũng Sports. Tất cả các quyền được bảo lưu.</p>
         </div>
         </div>
       </footer>

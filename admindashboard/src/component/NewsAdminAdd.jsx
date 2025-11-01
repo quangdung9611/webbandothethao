@@ -9,7 +9,6 @@ const NewsAdminAdd = () => {
   const editor = useRef(null);
 
   const [formData, setFormData] = useState({
-    category_id: "",
     title: "",
     slug: "",
     content: "",
@@ -48,7 +47,6 @@ const NewsAdminAdd = () => {
     if (!formData.title) validationErrors.title = "Tiêu đề không được để trống";
     if (!formData.slug) validationErrors.slug = "Slug không được để trống";
     if (!formData.content) validationErrors.content = "Nội dung không được để trống";
-    if (!formData.category_id) validationErrors.category_id = "Danh mục không được để trống";
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -56,7 +54,6 @@ const NewsAdminAdd = () => {
     }
 
     const data = new FormData();
-    data.append("category_id", formData.category_id);
     data.append("title", formData.title);
     data.append("slug", formData.slug);
     data.append(
@@ -82,7 +79,6 @@ const NewsAdminAdd = () => {
       navigate("/news");
       // Reset form
       setFormData({
-        category_id: "",
         title: "",
         slug: "",
         content: "",
@@ -102,21 +98,6 @@ const NewsAdminAdd = () => {
     <div className="update-form-container">
       <h2>Thêm Tin Tức</h2>
       <form onSubmit={handleSubmit}>
-        <label>Danh mục</label>
-        <select
-          name="category_id"
-          value={formData.category_id}
-          onChange={handleChange}
-          required
-        >
-          <option value="">-- Chọn danh mục --</option>
-          <option value="1">Tin tức</option>
-          <option value="2">Giới thiệu</option>
-          <option value="3">Hướng dẫn thanh toán</option>
-          <option value="4">Hướng dẫn bảo hành</option>
-        </select>
-        {errors.category_id && <p className="error">{errors.category_id}</p>}
-
         <label>Tiêu đề</label>
         <input
           type="text"

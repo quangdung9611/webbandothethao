@@ -1,349 +1,221 @@
-/* ====== Cấu trúc tổng ====== */
-body {
-  font-family: 'futura-REGULAR', sans-serif;
+/* Khung tổng thể */
+.headerMain {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
 }
 
-.header {
-  width: 100%;
-  background: #fff;
-
-  transition: box-shadow 0.3s ease-in-out, -webkit-box-shadow 0.3s ease-in-out;
-}
-
-/* Dải đen mỏng trên cùng */
-.top-border {
-  height: 2px;
-  background: #000;
-}
-
-/* Thanh chính có đường viền dưới màu cam */
-.header-main {
-  border-bottom: 3px solid #ff6600;
-}
-
-/* Container căn giữa */
-.container {
+.headerContainer {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* Nội dung chính */
-.header-content {
+.headerFlex {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   height: 80px;
-
+  gap: 30px;
 }
 
-/* ====== Logo ====== */
-.logo img {
-  height: 55px;
+/* Logo */
+.headerLogo img {
+  height: 40px;
   object-fit: contain;
 }
 
-/* ====== Menu ====== */
-.nav {
+/* Menu chính */
+.headerNav {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  gap: 20px;
+  flex: 1;
 }
 
-.nav a,
-.nav button {
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #000;
-  padding: 8px 0;
-  text-decoration: none;
-}
-
-.nav a:hover,
-.nav button:hover {
-  color: #ff6600;
-
-}
-
-/* ====== Dropdown ====== */
-.dropdown {
+.navItem {
   position: relative;
 }
 
-.dropdown-menu {
+.navItem > a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 10px 0;
+  display: inline-block;
+}
+
+.navItem:hover > a {
+  color: #e95211;
+}
+
+/* Dropdown menu */
+.navDropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  background: #fff;
-  border: 1px solid #ccc;
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   display: none;
-  flex-direction: column;
-  min-width: 160px;
+  min-width: 180px;
   z-index: 100;
+  border-radius: 4px;
 }
 
-.dropdown-menu a {
-  padding: 10px;
-  font-size: 14px;
+.navDropdown a {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
   text-decoration: none;
-  color: #000;
 }
 
-.dropdown-menu a:hover {
-  background: #f2f2f2;
+.navDropdown a:hover {
+  background-color: #f5f5f5;
 }
 
-.dropdown:hover .dropdown-menu {
-  display: flex;
+.navItem:hover .navDropdown {
+  display: block;
 }
 
-/* ====== Search Box ====== */
-.right-section {
+/* Bên phải */
+.headerRight {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.search-box {
-  display: flex;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  overflow: hidden;
-  height: 32px;
-}
-
-.search-box input {
-  border: none;
-  padding: 5px 10px;
-  outline: none;
-  font-size: 14px;
-}
-
-.search-box button {
-  background: #f5f5f5;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.search-box svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* ====== Icons ====== */
-.icons {
-  display: flex;
-  gap: 15px;
-}
-
-.icon {
+/* Tìm kiếm */
+.searchWrapper {
   position: relative;
-  display: inline-flex;
+}
+
+.searchForm {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background-color: #fff;
+}
+
+.searchForm input {
+  border: none;
+  outline: none;
+  padding: 8px;
+  width: 180px;
+}
+
+.searchForm button {
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
-.icon svg {
+.searchIcon {
   width: 20px;
   height: 20px;
-  stroke: #000;
+  stroke: #333;
 }
 
-.badge-count {
+/* Gợi ý tìm kiếm */
+.searchSuggestions {
   position: absolute;
-  top: -3px;
-  right: -3px;
-  background: #000;
-  color: #fff;
-  font-size: 10px;
-  padding: 1px 4px;
-  border-radius: 50%;
-}
-
-.account-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-/* dropdown menu1 cho phần tài khoản xổ ra đăng ký đăng nhập */
-/* Icon User */
-.user-icon {
-  font-size: 20px;
-  color: #333;
-  cursor: pointer;
-  /* Con trỏ chuột thành bàn tay */
-  padding: 8px;
-  transition: color 0.3s ease;
-}
-
-.user-icon:hover {
-  color: #007bff;
-  /* Đổi màu khi hover */
-}
-
-/* Dropdown ẩn mặc định */
-.dropdown-menu1 {
-  display: none;
-  position: absolute;
-  top: 40px;
-  /* khoảng cách so với icon */
-  right: 100;
+  top: 100%;
+  left: 0;
   background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  min-width: 150px;
-  z-index: 100;
+  border: 1px solid #eee;
+  width: 100%;
+  z-index: 99;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-/* Khi hover vào account-dropdown thì menu hiện */
-.account-dropdown:hover .dropdown-menu1 {
-  display: block;
-}
-
-/* Style cho từng item */
-.dropdown-item {
-  display: block;
-  padding: 10px 15px;
-  text-decoration: none;
-  color: #333;
+.suggestionItem {
+  padding: 10px;
+  cursor: pointer;
   font-size: 14px;
-  transition: background 0.2s ease;
 }
 
-.dropdown-item:hover {
-  background-color: #f0f0f0;
+.suggestionItem:hover {
+  background-color: #f5f5f5;
 }
 
-.account-dropdown {
+.searchFull {
+  font-weight: bold;
+  color: #e95211;
+}
+
+/* Tài khoản */
+.accountBox {
   position: relative;
-  display: inline-block;
+}
+
+.accountInfo {
+  display: flex;
+  align-items: center;
   cursor: pointer;
 }
 
-.user-icon {
-  font-size: 20px;
-  color: #333;
+.accountIcon img {
+  width: 50px;
+  height: 30px;
 }
 
-.dropdown-menu1 {
-  display: none;
+.accountName {
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.accountDropdown {
   position: absolute;
+  top: 100%;
   right: 0;
-  top: 30px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: none;
   min-width: 160px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   z-index: 100;
+  border-radius: 4px;
 }
 
-.account-dropdown:hover .dropdown-menu1 {
+.accountBox:hover .accountDropdown {
   display: block;
 }
 
-.dropdown-item {
+.dropdownLink {
   display: block;
   padding: 10px 15px;
   text-decoration: none;
   color: #333;
-  font-size: 14px;
 }
 
-.dropdown-item:hover {
-  background-color: #f4f4f4;
-}
-
-.username {
-  font-weight: bold;
-  cursor: default;
+.dropdownLink:hover {
+  background-color: #f5f5f5;
 }
 
 .logout {
   color: red;
-  cursor: pointer;
 }
 
-/* Container bao bọc ô tìm kiếm và gợi ý (Rất quan trọng) */
-.search-box-wrapper {
+/* Giỏ hàng */
+.cartIcon {
   position: relative;
-  /* Đảm bảo .search-suggestions được định vị tương đối với nó */
   display: flex;
   align-items: center;
-}
-
-/* Box chứa danh sách gợi ý */
-.search-suggestions {
-  position: absolute;
-  top: 100%;
-  /* Đặt ngay dưới đáy của .search-box-wrapper */
-  left: 0;
-  width: 100%;
-  min-width: 250px;
-  /* Đảm bảo độ rộng tối thiểu */
-  max-height: 250px;
-  /* Giới hạn chiều cao */
-  overflow-y: auto;
-  /* Thêm thanh cuộn nếu danh sách dài */
-  background-color: #fff;
-  border: 1px solid #ccc;
-  border-top: none;
-  z-index: 1000;
-  /* Rất quan trọng: Đảm bảo nó nằm trên các thành phần khác (ví dụ: menu) */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  /* Loại bỏ dấu chấm list nếu có */
-}
-
-/* Mỗi mục gợi ý */
-.suggestion-item {
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 14px;
   color: #333;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  /* Hiển thị dấu ba chấm nếu tên quá dài */
-  border-bottom: 1px solid #eee;
+  text-decoration: none;
 }
 
-/* Hiệu ứng hover */
-.suggestion-item:hover {
-  background-color: #f0f0f0;
+.cartIcon svg {
+  width: 24px;
+  height: 24px;
 }
 
-/* Mục tìm kiếm đầy đủ */
-.suggestion-item.search-full {
-  font-weight: bold;
-  color: #007bff;
-  border-top: 1px solid #ccc;
-  font-style: italic;
-}
-
-.suggestion-item.search-full:hover {
-  background-color: #e9f5ff;
-}
-
-/* Tùy chỉnh nhỏ */
-.search-box-wrapper .search-box {
-  /* Nếu bạn có margin-bottom nào trên .search-box cũ, hãy đặt lại về 0 */
-  margin-bottom: 0;
-}
-
-/* User icon */
-#user-login-register-icon img {
-  width: 40px;
-  height: auto;
-  object-fit: cover;
+.cartCount {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: #e95211;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
 }

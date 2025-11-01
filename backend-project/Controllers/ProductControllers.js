@@ -138,7 +138,7 @@ exports.getNewestProductsByCategorySlug = (req, res) => {
     LEFT JOIN brands b ON p.brand_id = b.brand_id
     WHERE c.slug = ?
     ORDER BY p.created_at DESC
-    LIMIT 5
+    LIMIT 8
   `;
 
   db.query(sql, [slug], (err, results) => {

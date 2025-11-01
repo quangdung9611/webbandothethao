@@ -1,57 +1,113 @@
+/* ====== GIAO DIỆN CHUNG ====== */
 .order-page {
-  
-  max-width: 1400px;
- margin: 0px auto;
+  padding: 30px;
+  background-color: #f9fafc;
+  min-height: 100vh;
 }
 
 .order-page h2 {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
   color: #333;
-  margin-top: 50px;
+  font-weight: 700;
 }
 
-.order-table,
-.order-items-table {
+/* ====== BẢNG ====== */
+.order-table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 15px;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  table-layout: fixed; /* ✅ Chia cột cố định */
 }
 
 .order-table th,
-.order-table td,
-.order-items-table th,
-.order-items-table td {
-  border: 1px solid #ddd;
-  padding: 8px;
+.order-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+
+/* ====== CĂN CHIỀU RỘNG HỢP LÝ ====== */
+.order-table th:nth-child(1),
+.order-table td:nth-child(1) {
+  width: 6%;
+}
+
+.order-table th:nth-child(2),
+.order-table td:nth-child(2) {
+  width: 15%; /* ✅ Người nhận ngắn gọn hơn */
+}
+
+.order-table th:nth-child(3),
+.order-table td:nth-child(3) {
+  width: 10%; /* SĐT */
+}
+
+.order-table th:nth-child(4),
+.order-table td:nth-child(4) {
+  width: 25%; /* Địa chỉ */
+}
+
+.order-table th:nth-child(5),
+.order-table td:nth-child(5) {
+  width: 12%; /* Trạng thái */
+}
+
+.order-table th:nth-child(6),
+.order-table td:nth-child(6) {
+  width: 12%; /* Ngày tạo */
+}
+
+.order-table th:nth-child(7),
+.order-table td:nth-child(7) {
+  width: 20%; /* Hành động */
   text-align: center;
 }
 
-.order-table th {
-  background-color: #0c0b0b;
-}
-
-.order-items-table th {
-  background-color: #ff2e2e;
+/* ====== NÚT ====== */
+.btn-detail,
+.edit-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  margin: 2px;
 }
 
 .btn-detail {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-  border-radius: 5px;
+  background-color: #3498db;
+  color: #fff;
 }
 
 .btn-detail:hover {
-  background-color: #0056b3;
+  background-color: #2c80b4;
 }
 
+.edit-btn {
+  background-color: #e67e22;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: #cf6a14;
+}
+
+/* ====== TRẠNG THÁI ====== */
 .status {
-  padding: 4px 8px;
-  border-radius: 5px;
-  color: white;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 13px;
   text-transform: capitalize;
 }
 
@@ -66,9 +122,11 @@
 .status.shipping {
   background-color: purple;
 }
+
 .status.confirmed {
   background-color: brown;
 }
+
 .status.completed {
   background-color: green;
 }
@@ -77,6 +135,68 @@
   background-color: red;
 }
 
+/* ====== CHI TIẾT ĐƠN HÀNG ====== */
 .order-details {
   background-color: #fafafa;
+}
+
+.order-details h4 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.order-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ====== CĂN CHIỀU RỘNG CỘT TRONG DANH SÁCH SẢN PHẨM ====== */
+.order-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* Cố định layout, giúp set width chuẩn */
+}
+
+.order-items-table th:nth-child(1),
+.order-items-table td:nth-child(1) {
+  width: 30%; /* STT */
+}
+
+.order-items-table th:nth-child(2),
+.order-items-table td:nth-child(2) {
+  width: 10%; /* ✅ Tên sản phẩm rộng hơn để dễ đọc */
+}
+
+.order-items-table th:nth-child(3),
+.order-items-table td:nth-child(3) {
+  width: 20%; /* Biến thể hoặc size/màu */
+}
+
+.order-items-table th:nth-child(4),
+.order-items-table td:nth-child(4) {
+  width: 15%; /* Số lượng */
+  text-align: center;
+}
+
+.order-items-table th:nth-child(5),
+.order-items-table td:nth-child(5) {
+  width: 12%; /* Giá */
+  text-align: right;
+}
+
+.order-items-table th:nth-child(6),
+.order-items-table td:nth-child(6) {
+  width: 12%; /* Thành tiền */
+  text-align: right;
+}
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  .order-table {
+    font-size: 13px;
+  }
+
+  .order-table th:nth-child(4),
+  .order-table td:nth-child(4) {
+    display: none; /* Ẩn cột Địa chỉ trên màn nhỏ */
+  }
 }

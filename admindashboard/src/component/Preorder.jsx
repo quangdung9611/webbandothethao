@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../CSS/orderadmin.css";
+import "../CSS/preorder.css"; // ✅ Dùng file CSS mới
 
 const Preorder = () => {
   const [preorders, setPreorders] = useState([]);
@@ -31,9 +31,10 @@ const Preorder = () => {
   if (loading) return <p>Đang tải dữ liệu đặt hàng trước...</p>;
 
   return (
-    <div className="order-page">
+    <div className="preorder-page">
       <h2>Danh Sách Đơn Đặt Hàng Trước</h2>
-      <table className="order-table">
+
+      <table className="preorder-table">
         <thead>
           <tr>
             <th>Mã</th>
@@ -58,7 +59,7 @@ const Preorder = () => {
                   <td>{p.phone}</td>
                   <td>{p.address || "-"}</td>
                   <td>
-                    <span className={`status ${p.status || "pending"}`}>
+                    <span className={`preorder-status ${p.status || "pending"}`}>
                       {p.status || "pending"}
                     </span>
                   </td>
@@ -87,7 +88,7 @@ const Preorder = () => {
                 </tr>
 
                 {expandedPreorder === p.preorder_id && (
-                  <tr className="order-details">
+                  <tr className="preorder-details">
                     <td colSpan="9">
                       <h4>Chi tiết đơn đặt hàng:</h4>
                       <ul>

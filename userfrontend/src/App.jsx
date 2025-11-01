@@ -3,6 +3,7 @@ import Header from './component/Webpage/Header';
 // import CategoryPage from './component/Webpage/CategoryPage';
 import CategoryPageWrapper from './component/Webpage/CategoryPageWrapper';
 import CategoryBrandPage from './component/Webpage/CategoryBrandPage';
+// import ContactUs from './component/Webpage/ContactUs';
 import Footer from './component/Webpage/Footer';
 import TrangChu from './component/Webpage/TrangChu';
 import Register from './component/Webpage/Register';
@@ -11,12 +12,13 @@ import ProductDetail from './component/Webpage/ProductDetail';
 import Profile from './component/Webpage/Profile';
 import ProfileUpdate from './component/Webpage/ProfileUpdate';
 import ProfileChangePass from './component/Webpage/ProfileChangePass';
+import PageRenderer from './component/Webpage/PageRender';
 import GioHang from './component/Webpage/GioHang';
 import Checkout from './component/Webpage/Checkout';
 import OrderSuccess from './component/Webpage/Ordersucces';
 import News from './component/Webpage/News';
 import NewsDetail from './component/Webpage/NewsDetails';
-import AboutUs from './component/Webpage/AboutUs';
+// import AboutUs from './component/Webpage/AboutUs';
 import BrandPage from './component/Webpage/BrandPage';
 import MyOrders from './component/Webpage/MyOrder';
 function App() {
@@ -48,7 +50,9 @@ function App() {
                 <Route path="news/category/:slug" element={<News />} />
               {/* Chi tiết từng bài viết dựa trên slug */}
                 <Route path="news/:slug" element={<NewsDetail />} />
-                <Route path="/pages/:slug" element={<AboutUs />} />
+                {/* <Route path="/pages/:slug" element={<AboutUs />} />
+                <Route path="/pages/:slug" element={<ContactUs />} /> */}
+                <Route path="/pages/:slug" element={<PageRenderer />} />
                 <Route path="/order-success/:id" element={<OrderSuccess />} />
             </Routes>
             <Footer />

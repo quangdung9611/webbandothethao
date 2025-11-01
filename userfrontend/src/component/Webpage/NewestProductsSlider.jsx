@@ -66,7 +66,7 @@ const NewestProductsSlider = ({ slug }) => {
                     className="newest-products-image"
                   />
                   <h4>{product.name}</h4>
-                  <p>{Number(product.price).toLocaleString("vi-VN")}₫</p>
+                  <p>{Number(product.price).toLocaleString("vi-VN")} VNĐ</p>
                 </div>
               </Link>
             </div>

@@ -64,7 +64,7 @@ function FlashSales() {
                   {new Date(fs.start_at).toLocaleString()} - {new Date(fs.end_at).toLocaleString()}
                 </td>
                 <td>{fs.status}</td>
-                <td>
+               <td className="action-button">
                   <button
                     className="edit-btn"
                     onClick={() => (window.location.href = `/flash-sale/update/${fs.flash_sale_id}`)}
@@ -76,12 +76,6 @@ function FlashSales() {
                     onClick={() => handleDelete(fs.flash_sale_id)}
                   >
                     Xóa
-                  </button>
-                  <button
-                    className="edit-btn"
-                    onClick={() => (window.location.href = `/flashsale-products/${fs.flash_sale_id}`)}
-                  >
-                    Quản lý sản phẩm
                   </button>
                 </td>
               </tr>

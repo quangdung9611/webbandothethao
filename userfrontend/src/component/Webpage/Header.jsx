@@ -28,7 +28,8 @@ export default function Header() {
   const [menuData, setMenuData] = useState([]); // ✅ thêm state này để tránh lỗi .map
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [cartCount, setCartCount] = useState(0);
-const [aboutPage, setAboutPage] = useState(null);
+  const [aboutPage, setAboutPage] = useState(null);
+ const [contactPage, setContactPage] = useState(null);
 
   const navigate = useNavigate();
   const searchRef = useRef(null);
@@ -57,6 +58,13 @@ const [aboutPage, setAboutPage] = useState(null);
     .then((res) => res.json())
     .then((data) => setAboutPage(data))
     .catch((err) => console.error("Lỗi tải trang giới thiệu:", err));
+}, []);
+// ✅ Lấy slug trang liên hệ
+  useEffect(() => {
+ fetch("http://localhost:5000/api/pages/lien-he")
+  .then((res) => res.json())
+  .then((data) => setContactPage(data))
+  .catch((err) => console.error("Lỗi tải trang liên hệ:", err));
 }, []);
   // ✅ Lấy danh mục + thương hiệu cho menu
   useEffect(() => {
@@ -150,139 +158,139 @@ const [aboutPage, setAboutPage] = useState(null);
   };
 
   return (
-    <header className="header">
-      <div className="top-border"></div>
+   <header className="header">
+  <div className="topBorder"></div>
 
-      <div className="header-main">
-        <div className="container">
-          <div className="header-content">
+  <div className="headerMain">
+    <div className="headerContainer">
+      <div className="headerFlex">
 
-            {/* Logo */}
-            <div className="logo">
-              <Link to="/">
-                <img src="http://localhost:5000/images/logo.jpg" alt="Logo" />
-              </Link>
+        {/* Logo */}
+        <div className="headerLogo">
+          <Link to="/">
+            <img src="http://localhost:5000/images/logo.jpg" alt="Logo" />
+          </Link>
+        </div>
+
+        {/* MENU */}
+        <nav className="headerNav">
+          {aboutPage && (
+            <div className="navItem">
+              <Link to={`/pages/${aboutPage.slug}`}>{aboutPage.title}</Link>
             </div>
+          )}
 
-            {/* MENU */}
-            <nav className="nav">
-             {aboutPage && (
-                <div className="dropdown">
-                  <Link to={`/pages/${aboutPage.slug}`}>{aboutPage.title}</Link>
+          {menuData.length > 0 && menuData.map((category) => (
+            <div className="navItem" key={category.category_id}>
+              <Link to={`/category/${category.slug}`}>
+                {category.name}
+              </Link>
+              {category.brands?.length > 0 && (
+                <div className="navDropdown">
+                  {category.brands.map((brand) => (
+                    <Link
+                      key={brand.brand_id}
+                      to={`/category/${category.slug}/${brand.slug}`}
+                    >
+                      {brand.name}
+                    </Link>
+                  ))}
                 </div>
               )}
+            </div>
+          ))}
 
+          <div className="navItem">
+            <Link to="/news/category/tin-tuc">Tin Tức</Link>
+          </div>
+          {contactPage && (
+            <div className="navItem">
+              <Link to={`/pages/${contactPage.slug}`}>{contactPage.title}</Link>
+            </div>
+          )}
+        </nav>
 
-              {/* ✅ Menu động (Category + Brand) */}
-            {menuData.length > 0 && menuData.map((category) => (
-              <div className="dropdown" key={category.category_id}>
-                <Link to={`/category/${category.slug}`}>
-                  {category.name}
-                </Link>
-                {category.brands?.length > 0 && (
-                  <div className="dropdown-menu">
-                    {category.brands.map((brand) => (
-                      <Link
-                        key={brand.brand_id}
-                        to={`/category/${category.slug}/${brand.slug}`} // ✅ dùng slug đúng
-                      >
-                        {brand.name} {/* ✅ dùng name đúng */}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+        {/* BÊN PHẢI */}
+        <div className="headerRight">
 
-              <div className="dropdown">
-                <Link to="/news/category/tin-tuc">Tin Tức</Link>
-              </div>
-            </nav>
-
-            {/* BÊN PHẢI */}
-            <div className="right-section">
-
-              {/* Ô tìm kiếm */}
-              <div className="search-box-wrapper" ref={searchRef}>
-                <form className="search-box" onSubmit={handleSearchSubmit}>
-                  <input
-                    type="text"
-                    placeholder="Bạn cần tìm gì..."
-                    value={searchTerm}
-                    onChange={handleInputChange}
-                    onFocus={() => searchTerm.length > 0 && handleSuggest(searchTerm)}
-                  />
-                  <button type="submit">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 451" className="svg-ico-search">
-                        <g>
-                          <path d="M447.05,428l-109.6-109.6c29.4-33.8,47.2-77.9,47.2-126.1C384.65,86.2,298.35,0,192.35,0C86.25,0,0.05,86.3,0.05,192.3
-                            s86.3,192.3,192.3,192.3c48.2,0,92.3-17.8,126.1-47.2L428.05,447c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-4
-                            C452.25,441.8,452.25,433.2,447.05,428z M26.95,192.3c0-91.2,74.2-165.3,165.3-165.3c91.2,0,165.3,74.2,165.3,165.3
-                            s-74.1,165.4-165.3,165.4C101.15,357.7,26.95,283.5,26.95,192.3z" />
-                        </g>
-                      </svg>
-
-                  </button>
-                </form>
-
-                {showSuggestions && suggestions.length > 0 && (
-                  <div className="search-suggestions">
-                    {suggestions.map((product) => (
-                      <div
-                        key={product.slug}
-                        className="suggestion-item"
-                        onClick={() => handleSuggestionClick(product.slug, product.name)}
-                      >
-                        {product.name}
-                      </div>
-                    ))}
-                    <div
-                      className="suggestion-item search-full"
-                      onClick={handleSearchSubmit}
-                    >
-                      Tìm kiếm đầy đủ cho “{searchTerm}”
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Tài khoản */}
-              <div className="account-dropdown">
-                <div className="user-info">
-                  <span id="user-login-register-icon">
-                    <img src="http://localhost:5000/images/user-login-register-icon.png" alt="user-icon" />
-                  </span>
-                  {user && <span className="username"><strong>{user.username}</strong></span>}
-                </div>
-                <div className="dropdown-menu1">
-                  {user ? (
-                    <>
-                      <Link to="/profile" className="dropdown-item">Trang Cá Nhân</Link>
-                      <Link to="/My-order" className="dropdown-item">Đơn hàng của tôi</Link>
-                      <span onClick={handleLogout} className="dropdown-item logout">Đăng Xuất</span>
-                    </>
-                  ) : (
-                    <>
-                      <Link to="/register" className="dropdown-item">Đăng Ký</Link>
-                      <Link to="/login" className="dropdown-item">Đăng Nhập</Link>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* Giỏ hàng */}
-              <Link to="/giohang" className="icon badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M6 6h15l-1.5 9h-12L6 6z" />
-                  <path d="M6 6L4 3" />
+          {/* Tìm kiếm */}
+          <div className="searchWrapper" ref={searchRef}>
+            <form className="searchForm" onSubmit={handleSearchSubmit}>
+              <input
+                type="text"
+                placeholder="Bạn cần tìm gì..."
+                value={searchTerm}
+                onChange={handleInputChange}
+                onFocus={() => searchTerm.length > 0 && handleSuggest(searchTerm)}
+              />
+              <button type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 451" className="searchIcon">
+                  <path d="M447.05,428l-109.6-109.6c29.4-33.8,47.2-77.9,47.2-126.1C384.65,86.2,298.35,0,192.35,0C86.25,0,0.05,86.3,0.05,192.3
+                    s86.3,192.3,192.3,192.3c48.2,0,92.3-17.8,126.1-47.2L428.05,447c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-4
+                    C452.25,441.8,452.25,433.2,447.05,428z M26.95,192.3c0-91.2,74.2-165.3,165.3-165.3c91.2,0,165.3,74.2,165.3,165.3
+                    s-74.1,165.4-165.3,165.4C101.15,357.7,26.95,283.5,26.95,192.3z" />
                 </svg>
-               <span className="badge-count">{cartCount}</span>
+              </button>
+            </form>
 
-              </Link>
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="searchSuggestions">
+                {suggestions.map((product) => (
+                  <div
+                    key={product.slug}
+                    className="suggestionItem"
+                    onClick={() => handleSuggestionClick(product.slug, product.name)}
+                  >
+                    {product.name}
+                  </div>
+                ))}
+                <div
+                  className="suggestionItem searchFull"
+                  onClick={handleSearchSubmit}
+                >
+                  Tìm kiếm đầy đủ cho “{searchTerm}”
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Tài khoản */}
+          <div className="accountBox">
+            <div className="accountInfo">
+              <span className="accountIcon">
+                <img src="http://localhost:5000/images/user-login-register-icon.png" alt="user-icon" />
+              </span>
+              {user && <span className="accountName"><strong>{user.username}</strong></span>}
+            </div>
+            <div className="accountDropdown">
+              {user ? (
+                <>
+                  <Link to="/profile" className="dropdownLink">Trang Cá Nhân</Link>
+                  <Link to="/My-order" className="dropdownLink">Đơn hàng của tôi</Link>
+                  <span onClick={handleLogout} className="dropdownLink logout">Đăng Xuất</span>
+                </>
+              ) : (
+                <>
+                  <Link to="/register" className="dropdownLink">Đăng Ký</Link>
+                  <Link to="/login" className="dropdownLink">Đăng Nhập</Link>
+                </>
+              )}
             </div>
           </div>
+
+          {/* Giỏ hàng */}
+          <Link to="/giohang" className="cartIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M6 6h15l-1.5 9h-12L6 6z" />
+              <path d="M6 6L4 3" />
+            </svg>
+            <span className="cartCount">{cartCount}</span>
+          </Link>
         </div>
       </div>
-    </header>
+    </div>
+  </div>
+</header>
+
   );
 }

@@ -1,191 +1,183 @@
-.checkout-container {
-  max-width: 900px;
-  margin: 0 auto;
+.checkout-wrapper {
+  max-width: 1000px;
+  margin: 40px auto;
   padding: 20px;
-  font-family: 'Roboto', sans-serif;
+  background: #f7f9fb;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+ 
 }
 
-h2, h3 {
-  color: #333;
+.checkout-header {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.checkout-info, .checkout-cart {
-  margin-bottom: 20px;
+.checkout-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
 }
 
-label {
-  display: block;
-  margin-top: 10px;
-  font-weight: bold;
+.checkout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 8px;
-  margin-top: 5px;
-  box-sizing: border-box;
+.checkout-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-textarea {
-  resize: vertical;
+.checkout-card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #ff6600;
+
+  padding-left: 10px;
 }
 
-table {
+.checkout-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
 }
 
-table th, table td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: left;
+.checkout-table th,
+.checkout-table td {
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  padding: 10px;
 }
 
-.checkout-total {
-  text-align: right;
-  font-weight: bold;
-  margin-top: 10px;
+.checkout-table th {
+  background-color: #f1f1f1;
+  color: #333;
 }
 
-.checkout-btn {
-  background-color: #E95211;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
+.checkout-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
 }
 
-.checkout-btn:hover {
-  background-color: #d1400e;
-}
-/* 🎨 Nút Áp Dụng */
-.apply-voucher-btn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-size: 15px;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: 0.3s ease;
-}
-.apply-voucher-btn:hover {
-  background-color: #0056b3;
+.checkout-img:hover {
   transform: scale(1.05);
 }
 
-/* 🌟 Modal thông báo */
+.checkout-total-box {
+  text-align: right;
+  margin-top: 15px;
+}
+
+.checkout-final {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6600;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-form input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.checkout-form input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 3px rgba(255, 102, 0, 0.3);
+}
+
+.voucher-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.apply-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.apply-btn:hover {
+  background-color: #005ec2;
+}
+
+.checkout-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pay-btn {
+  background-color: #ff6600;
+  color: white;
+  font-size: 18px;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.pay-btn:hover {
+  background-color: #e55c00;
+  transform: translateY(-2px);
+}
+
+/* Notification modal */
 .notification-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
 }
 
 .notification-modal {
   background: white;
-  padding: 25px 35px;
-  border-radius: 12px;
+  padding: 25px 40px;
+  border-radius: 10px;
   text-align: center;
-  width: 350px;
-  font-family: "Poppins", sans-serif;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .notification-modal.success {
-  border-top: 6px solid #28a745;
+  border-left: 6px solid #28a745;
 }
 
-
-.notification-modal p {
-  font-size: 16px;
-  margin-bottom: 20px;
-}
-
-.notification-modal button {
-  background-color: #007bff;
-  border: none;
-  padding: 8px 18px;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-.notification-modal button:hover {
-  background-color: #0056b3;
-}
-.notification-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-}
-
-.notification-modal {
-  background: white;
-  padding: 25px 35px;
-  border-radius: 12px;
-  text-align: center;
-  width: 350px;
-  font-family: "Poppins", sans-serif;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
-}
-
-/* .notification-modal.success {
-  border-top: 6px solid #28a745;
-} */
-
-/* .notification-modal.error {
-  border-top: 6px solid #dc3545;
-} */
-
-.notification-modal p {
-  font-size: 16px;
-  margin-bottom: 20px;
+.notification-modal.error {
+  border-left: 6px solid #dc3545;
 }
 
 .notification-modal button {
-  background-color: #007bff;
-  border: none;
-  padding: 8px 18px;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.notification-modal button:hover {
-  background-color: #0056b3;
-}
-
-.apply-voucher-btn {
-  background-color: #007bff;
+  background-color: #ff6600;
   color: white;
   border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-size: 15px;
-  cursor: pointer;
+  padding: 8px 16px;
   margin-top: 10px;
-  transition: 0.3s ease;
-}
-
-.apply-voucher-btn:hover {
-  background-color: #0056b3;
-  transform: scale(1.05);
+  border-radius: 6px;
+  cursor: pointer;
 }

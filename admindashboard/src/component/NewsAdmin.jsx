@@ -86,7 +86,7 @@ const NewsAdmin = () => {
                     />
                   )}
                 </td>
-                <td>
+               <td className="action-button">
                   <button
                     className="edit-btn"
                     onClick={() =>
